@@ -1,0 +1,7 @@
+{
+  "network": "mst",
+  "chainId": 4646,
+  "EthereumDIDRegistry": "0x6381AFDbe28D591559E404ccA3e94CAfeeC81299",
+  "tx": "0xfa2faea3e2f744e1f1f802ba52c5a79447c62d1a1010355df6868894f369b83c",
+  "deployedAt": "2026-12-01T07:14:25.406Z"
+}

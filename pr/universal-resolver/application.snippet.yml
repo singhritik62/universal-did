@@ -1,0 +1,4 @@
+      - pattern: "^(did:mst:.+)$"
+        url: ${uniresolver_web_driver_url_did_mst:http://driver-did-mst:8080/}
+        testIdentifiers:
+          - did:mst:0x0a4A55f9899f5Ec4e48892e0202A1A5bcEd5fD0E

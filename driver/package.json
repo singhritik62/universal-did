@@ -1,0 +1,13 @@
+{
+  "name": "uni-resolver-driver-did-mst",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": {
+    "did-resolver": "^6.0.0",
+    "ethers": "^6.17.0",
+    "ethr-did-resolver": "^14.1.4"
+  }
+}

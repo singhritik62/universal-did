@@ -1,0 +1,25 @@
+{
+  "name": "universal-did",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "check": "node scripts/check-network.js",
+    "deploy": "hardhat run scripts/deploy.js --network mst",
+    "verify": "hardhat verify --network mst",
+    "resolve": "node scripts/resolve.mjs"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "chai": "^4.5.0",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0"
+  },
+  "dependencies": {
+    "did-resolver": "^6.0.0",
+    "ethers": "^6.17.0",
+    "ethr-did-resolver": "^14.1.4"
+  }
+}
