@@ -81,7 +81,7 @@ This works with Veramo, `ethr-did` and existing `did:ethr` verifiers.
 
 ## did:mst (Universal Resolver)
 
-`did:mst:0x…` is this project's own DID method, so people can look up `did:mst:` DIDs on [dev.uniresolver.io](https://dev.uniresolver.io). It reads the same registry contract. The spec is in [docs/did-mst-method.md](docs/did-mst-method.md) and the resolver driver is in [driver/](driver/).
+`did:mst:0x…` is this project's own DID method, so people can look up `did:mst:` DIDs on [dev.uniresolver.io](https://dev.uniresolver.io). It resolves mainnet (`did:mst:0x…`) and testnet (`did:mst:testnet:0x…`) DIDs. The spec is in [docs/did-mst-method.md](docs/did-mst-method.md) and the resolver driver is in [driver/](driver/).
 
 ### Run the driver
 
@@ -93,9 +93,12 @@ curl http://localhost:8080/1.0/identifiers/did:mst:0xYourAddress
 
 | Variable | Default |
 |---|---|
-| `MST_DID_REGISTRY` | required |
+| `MST_DID_REGISTRY` | `0x6381AFDbe28D591559E404ccA3e94CAfeeC81299` |
 | `MST_RPC` | `https://mariorpc.mstblockchain.com` |
 | `MST_CHAIN_ID` | `4646` |
+| `MST_TESTNET_RPC` | `https://testnetrpc.mstblockchain.com` |
+| `MST_TESTNET_CHAIN_ID` | `91562037` |
+| `MST_TESTNET_DID_REGISTRY` | `0xCdceF2336831C45202dCd739BDcF3D0661E342c7` |
 | `PORT` | `8080` |
 
 ### Getting listed on dev.uniresolver.io

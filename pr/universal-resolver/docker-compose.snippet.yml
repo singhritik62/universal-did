@@ -1,8 +1,0 @@
-  driver-did-mst:
-    image: ghoul62/uni-resolver-driver-did-mst:1.0.0
-    environment:
-      MST_DID_REGISTRY: "0x6381AFDbe28D591559E404ccA3e94CAfeeC81299"
-      MST_RPC: "https://mariorpc.mstblockchain.com"
-      MST_CHAIN_ID: "4646"
-    ports:
-      - "8180:8080"

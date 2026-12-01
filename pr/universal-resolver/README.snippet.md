@@ -1,1 +1,0 @@
-| [did-mst](https://github.com/singhritik62/universal-did/tree/main/driver) | 1.0.0 | [did:mst](https://github.com/singhritik62/universal-did/blob/main/docs/did-mst-method.md) | [MST](https://mstblockchain.com) |

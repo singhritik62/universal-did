@@ -3,26 +3,42 @@ import { Resolver } from "did-resolver";
 import { getResolver } from "ethr-did-resolver";
 
 const PORT = Number(process.env.PORT || 8080);
-const RPC = process.env.MST_RPC || "https://mariorpc.mstblockchain.com";
-const CHAIN_ID = Number(process.env.MST_CHAIN_ID || 4646);
-const REGISTRY = process.env.MST_DID_REGISTRY;
-if (!REGISTRY) { console.error("MST_DID_REGISTRY is required"); process.exit(1); }
+
+const NETWORKS = {
+  mainnet: {
+    prefix: "did:mst:",
+    ethrName: "mst",
+    chainId: Number(process.env.MST_CHAIN_ID || 4646),
+    rpcUrl: process.env.MST_RPC || "https://mariorpc.mstblockchain.com",
+    registry: process.env.MST_DID_REGISTRY || "0x6381AFDbe28D591559E404ccA3e94CAfeeC81299",
+  },
+  testnet: {
+    prefix: "did:mst:testnet:",
+    ethrName: "msttestnet",
+    chainId: Number(process.env.MST_TESTNET_CHAIN_ID || 91562037),
+    rpcUrl: process.env.MST_TESTNET_RPC || "https://testnetrpc.mstblockchain.com",
+    registry: process.env.MST_TESTNET_DID_REGISTRY || "0xCdceF2336831C45202dCd739BDcF3D0661E342c7",
+  },
+};
 
 const ethr = new Resolver(getResolver({
-  networks: [{ name: "mst", chainId: CHAIN_ID, rpcUrl: RPC, registry: REGISTRY }],
+  networks: Object.values(NETWORKS).map((n) => ({ name: n.ethrName, chainId: n.chainId, rpcUrl: n.rpcUrl, registry: n.registry })),
 }));
 
-const DID_MST = /^did:mst:(0x[0-9a-fA-F]{40}|0x[0-9a-fA-F]{66})$/;
+const DID_MST = /^did:mst:(?:(testnet|mainnet):)?(0x[0-9a-fA-F]{40}|0x[0-9a-fA-F]{66})$/;
+
+function invalid(did) {
+  return { didDocument: null, didDocumentMetadata: {}, didResolutionMetadata: { error: "invalidDid", message: `Not a valid did:mst identifier: ${did}` } };
+}
 
 export async function resolveMst(did) {
   const m = DID_MST.exec(did);
-  if (!m) {
-    return { didDocument: null, didDocumentMetadata: {}, didResolutionMetadata: { error: "invalidDid", message: `Not a valid did:mst identifier: ${did}` } };
-  }
-  const result = await ethr.resolve(`did:ethr:mst:${m[1]}`);
-  const json = JSON.stringify(result).replaceAll("did:ethr:mst:", "did:mst:");
-  const out = JSON.parse(json);
-  out.didResolutionMetadata = { ...out.didResolutionMetadata, contentType: "application/did+ld+json", method: "mst" };
+  if (!m) return invalid(did);
+  const net = NETWORKS[m[1] || "mainnet"];
+  const result = await ethr.resolve(`did:ethr:${net.ethrName}:${m[2]}`);
+  const outPrefix = m[1] === "mainnet" ? "did:mst:mainnet:" : net.prefix;
+  const out = JSON.parse(JSON.stringify(result).replaceAll(`did:ethr:${net.ethrName}:`, outPrefix));
+  out.didResolutionMetadata = { ...out.didResolutionMetadata, contentType: "application/did+ld+json", method: "mst", network: m[1] || "mainnet" };
   return out;
 }
 
